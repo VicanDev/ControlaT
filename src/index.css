@@ -1,0 +1,479 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    /* Hide scrollbar for IE, Edge and Firefox */
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+}
+
+@layer base {
+    :root {
+        color-scheme: light;
+        /* Modern Emerald Base Palette */
+        --primary-50: 236 253 245;
+        --primary-100: 209 250 229;
+        --primary-500: 16 185 129;
+        --primary-600: 5 150 105;
+        --primary-700: 4 120 87;
+        --primary-800: 6 95 70;
+        --primary-900: 6 78 59;
+    }
+
+    html.dark {
+        color-scheme: dark;
+    }
+
+    html.dark select option {
+        background-color: #0f172a;
+        color: #ffffff;
+    }
+
+    html:not(.dark) select option {
+        background-color: #ffffff;
+        color: #0f172a;
+    }
+
+    /* Ocultar flechas de stepper/spinner en inputs de número en Chrome, Safari, Edge, Opera */
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    /* Ocultar flechas de stepper/spinner en inputs de número en Firefox */
+    input[type='number'] {
+        -moz-appearance: textfield;
+        appearance: textfield;
+    }
+
+    /* Accent Overrides */
+    [data-accent='indigo'] {
+        --primary-50: 238 242 255;
+        --primary-100: 224 231 255;
+        --primary-500: 99 102 241;
+        --primary-600: 79 70 229;
+        --primary-700: 67 56 202;
+        --primary-800: 55 48 163;
+        --primary-900: 49 46 129;
+    }
+
+    [data-accent='purple'] {
+        --primary-50: 250 245 255;
+        --primary-100: 243 232 255;
+        --primary-500: 168 85 247;
+        --primary-600: 147 51 234;
+        --primary-700: 126 34 206;
+        --primary-800: 107 33 168;
+        --primary-900: 88 28 135;
+    }
+
+    [data-accent='emerald'] {
+        --primary-50: 236 253 245;
+        --primary-100: 209 250 229;
+        --primary-500: 16 185 129;
+        --primary-600: 5 150 105;
+        --primary-700: 4 120 87;
+        --primary-800: 6 95 70;
+        --primary-900: 6 78 59;
+    }
+
+    [data-accent='rose'] {
+        --primary-50: 255 241 242;
+        --primary-100: 255 228 230;
+        --primary-500: 244 63 94;
+        --primary-600: 225 29 72;
+        --primary-700: 190 18 60;
+        --primary-800: 159 18 57;
+        --primary-900: 136 19 55;
+    }
+
+    [data-accent='amber'] {
+        --primary-50: 255 251 235;
+        --primary-100: 254 243 199;
+        --primary-500: 245 158 11;
+        --primary-600: 217 119 6;
+        --primary-700: 180 83 9;
+        --primary-800: 146 64 14;
+        --primary-900: 120 53 15;
+    }
+
+    [data-accent='cyan'] {
+        --primary-50: 236 254 255;
+        --primary-100: 207 250 254;
+        --primary-500: 6 182 212;
+        --primary-600: 8 145 178;
+        --primary-700: 14 116 144;
+        --primary-800: 21 94 117;
+        --primary-900: 22 78 99;
+    }
+
+    html, body {
+        @apply antialiased text-slate-900 bg-slate-50 dark:bg-[#07090e];
+        overscroll-behavior-y: none !important;
+        touch-action: pan-x pan-y;
+        -webkit-overflow-scrolling: touch;
+        min-height: 100vh;
+    }
+
+    body {
+        font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+        background-image:
+            radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+            radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.06) 0%, transparent 45%),
+            radial-gradient(circle at 50% 80%, rgba(6, 182, 212, 0.05) 0%, transparent 50%);
+        background-attachment: fixed;
+    }
+}
+
+@keyframes glow-pulse {
+    0% {
+        box-shadow: 0 0 10px rgba(16, 185, 129, 0.4), 0 0 0 0 rgba(16, 185, 129, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(16, 185, 129, 0.8), 0 0 0 8px rgba(16, 185, 129, 0);
+    }
+    100% {
+        box-shadow: 0 0 10px rgba(16, 185, 129, 0.4), 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+.animate-glow-pulse {
+    animation: glow-pulse 3s infinite ease-in-out;
+}
+
+@keyframes shine {
+    0% { left: -100%; }
+    100% { left: 200%; }
+}
+
+.group:hover .group-hover\:animate-shine {
+    animation: shine 0.8s ease-out;
+}
+
+/* ─── Ultra-Modern Revolution UI Utilities ─────────────────────────────────── */
+
+.glass-panel {
+    @apply bg-white/90 dark:bg-slate-900/80 backdrop-blur-2xl border border-gray-200/80 dark:border-white/10 shadow-lg shadow-black/5 dark:shadow-black/40 transition-all duration-300;
+}
+
+.glass-panel-hover {
+    @apply glass-panel hover:shadow-2xl hover:border-emerald-500/40 dark:hover:border-emerald-400/40 hover:-translate-y-1;
+}
+
+.glass-card-glow {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.85) 100%);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+.dark .glass-card-glow {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(11, 17, 31, 0.95) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.gradient-text-emerald {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-500;
+}
+
+.gradient-text-brand {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-slate-700 to-slate-900 dark:from-white dark:via-slate-100 dark:to-slate-300;
+}
+
+.sidebar-active-glow {
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.15) 0%, rgba(20, 184, 166, 0.05) 100%);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-300/60 dark:bg-slate-800/80 rounded-full hover:bg-emerald-500/60 transition-colors;
+}
+
+/* ─── Ultra-Modern Glassmorphic Theme for Driver.js Tour ─────────────────── */
+.driver-popover.controlat-driver-popover,
+.driver-popover {
+    background: rgba(255, 255, 255, 0.97) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    color: #0f172a !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    border-radius: 1.5rem !important;
+    padding: 1.35rem !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+    max-width: 420px !important;
+    font-family: inherit !important;
+    z-index: 1000000000 !important;
+    animation: driverFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.dark .driver-popover.controlat-driver-popover,
+.dark .driver-popover {
+    background: rgba(15, 23, 42, 0.95) !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px rgba(99, 102, 241, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+@keyframes driverFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Spotlight Highlight Stage Effect */
+.driver-stage {
+    border-radius: 1.25rem !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.5), 0 0 35px rgba(99, 102, 241, 0.3) !important;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.dark .driver-stage {
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.6), 0 0 45px rgba(99, 102, 241, 0.45) !important;
+}
+
+.driver-popover-title {
+    font-size: 1.05rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+    margin-bottom: 0.5rem !important;
+    color: #0f172a !important;
+}
+
+.dark .driver-popover-title {
+    color: #ffffff !important;
+}
+
+.driver-popover-description {
+    font-size: 0.875rem !important;
+    line-height: 1.5 !important;
+    color: #475569 !important;
+    margin-bottom: 1rem !important;
+}
+
+.dark .driver-popover-description {
+    color: #94a3b8 !important;
+}
+
+.driver-popover-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.5rem !important;
+    margin-top: 1rem !important;
+    padding-top: 0.85rem !important;
+    border-top: 1px solid rgba(226, 232, 240, 0.7) !important;
+}
+
+.dark .driver-popover-footer {
+    border-top-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.driver-popover-progress-text {
+    font-size: 0.75rem !important;
+    font-weight: 800 !important;
+    color: #4f46e5 !important;
+    background: rgba(99, 102, 241, 0.12) !important;
+    padding: 0.25rem 0.75rem !important;
+    border-radius: 9999px !important;
+    letter-spacing: -0.01em !important;
+}
+
+.dark .driver-popover-progress-text {
+    color: #a5b4fc !important;
+    background: rgba(99, 102, 241, 0.22) !important;
+    border: 1px solid rgba(165, 180, 252, 0.2) !important;
+}
+
+.driver-popover-prev-btn,
+.driver-popover-next-btn,
+.driver-popover-close-btn {
+    border-radius: 0.85rem !important;
+    font-size: 0.8125rem !important;
+    font-weight: 700 !important;
+    padding: 0.55rem 1rem !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    text-shadow: none !important;
+    cursor: pointer !important;
+}
+
+.driver-popover-prev-btn {
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+.dark .driver-popover-prev-btn {
+    background: rgba(30, 41, 59, 0.85) !important;
+    color: #cbd5e1 !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.driver-popover-prev-btn:hover {
+    background: #e2e8f0 !important;
+    color: #0f172a !important;
+    transform: translateY(-1px) !important;
+}
+
+.dark .driver-popover-prev-btn:hover {
+    background: rgba(51, 65, 85, 0.95) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
+}
+
+.driver-popover-next-btn {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35) !important;
+}
+
+.driver-popover-next-btn:hover {
+    background: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%) !important;
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.55) !important;
+    transform: translateY(-1.5px) !important;
+}
+
+.driver-popover-next-btn:active {
+    transform: translateY(0) !important;
+}
+
+.driver-popover-close-btn {
+    color: #94a3b8 !important;
+    transition: color 0.15s ease !important;
+}
+
+.driver-popover-close-btn:hover {
+    color: #0f172a !important;
+}
+
+.dark .driver-popover-close-btn:hover {
+    color: #ffffff !important;
+}
+
+.driver-popover-arrow {
+    border-width: 7px !important;
+}
+
+.driver-popover-arrow-side-top.driver-popover-arrow {
+    border-top-color: rgba(255, 255, 255, 0.97) !important;
+}
+.dark .driver-popover-arrow-side-top.driver-popover-arrow {
+    border-top-color: rgba(15, 23, 42, 0.95) !important;
+}
+
+.driver-popover-arrow-side-bottom.driver-popover-arrow {
+    border-bottom-color: rgba(255, 255, 255, 0.97) !important;
+}
+.dark .driver-popover-arrow-side-bottom.driver-popover-arrow {
+    border-bottom-color: rgba(15, 23, 42, 0.95) !important;
+}
+
+.driver-popover-arrow-side-left.driver-popover-arrow {
+    border-left-color: rgba(255, 255, 255, 0.97) !important;
+}
+.dark .driver-popover-arrow-side-left.driver-popover-arrow {
+    border-left-color: rgba(15, 23, 42, 0.95) !important;
+}
+
+.driver-popover-arrow-side-right.driver-popover-arrow {
+    border-right-color: rgba(255, 255, 255, 0.97) !important;
+}
+.dark .driver-popover-arrow-side-right.driver-popover-arrow {
+    border-right-color: rgba(15, 23, 42, 0.95) !important;
+}
+
+/* ─── Dynamic Pointing Hand for Guided Tour ──────────────────────────────── */
+#driver-pointing-hand {
+    position: fixed;
+    z-index: 1000000002;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: top 0.25s cubic-bezier(0.16, 1, 0.3, 1), left 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, transform 0.2s ease;
+}
+
+.hand-pointer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.85rem;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    border-radius: 9999px;
+    box-shadow: 0 10px 25px -4px rgba(79, 70, 229, 0.6), 0 0 0 2px rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    white-space: nowrap;
+}
+
+.hand-pointer-icon {
+    font-size: 1.25rem;
+    display: inline-block;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    line-height: 1;
+}
+
+.hand-pointer-text {
+    text-transform: uppercase;
+    font-size: 0.6875rem;
+    letter-spacing: 0.05em;
+    font-weight: 900;
+}
+
+/* Direction Bounces */
+.hand-anim-down .hand-pointer-icon {
+    animation: handBounceDown 0.75s ease-in-out infinite alternate;
+}
+.hand-anim-up .hand-pointer-icon {
+    animation: handBounceUp 0.75s ease-in-out infinite alternate;
+}
+.hand-anim-right .hand-pointer-icon {
+    animation: handBounceRight 0.75s ease-in-out infinite alternate;
+}
+.hand-anim-left .hand-pointer-icon {
+    animation: handBounceLeft 0.75s ease-in-out infinite alternate;
+}
+
+@keyframes handBounceDown {
+    from { transform: translateY(-3px); }
+    to { transform: translateY(6px); }
+}
+@keyframes handBounceUp {
+    from { transform: translateY(3px); }
+    to { transform: translateY(-6px); }
+}
+@keyframes handBounceRight {
+    from { transform: translateX(-3px); }
+    to { transform: translateX(6px); }
+}
+@keyframes handBounceLeft {
+    from { transform: translateX(3px); }
+    to { transform: translateX(-6px); }
+}

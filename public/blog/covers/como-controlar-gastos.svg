@@ -1,0 +1,21 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="t1">
+  <title id="t1">Controla gastos en 5 pasos</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" rx="28"/>
+  <rect x="70" y="90" width="1060" height="450" rx="24" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="120" y="185" font-family="Inter,system-ui,sans-serif" font-size="34" fill="#0f172a" font-weight="700">Guia practica</text>
+  <text x="120" y="255" font-family="Inter,system-ui,sans-serif" font-size="58" fill="#0f172a" font-weight="800">Controla tus gastos</text>
+  <text x="120" y="320" font-family="Inter,system-ui,sans-serif" font-size="58" fill="#0f172a" font-weight="800">en 5 pasos</text>
+  <g fill="#047857">
+    <circle cx="145" cy="405" r="10"/><text x="170" y="413" font-family="Inter,system-ui,sans-serif" font-size="26">Anota todo una semana</text>
+    <circle cx="145" cy="445" r="10"/><text x="170" y="453" font-family="Inter,system-ui,sans-serif" font-size="26">Agrupa por categorias</text>
+    <circle cx="145" cy="485" r="10"/><text x="170" y="493" font-family="Inter,system-ui,sans-serif" font-size="26">Recorta sin sufrir</text>
+  </g>
+  <rect x="885" y="122" width="190" height="54" rx="27" fill="#0f172a"/>
+  <text x="980" y="157" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="24" fill="#ffffff" font-weight="700">ControlaT</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg width="800" height="400" viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="400" fill="#f8fafc"/>
+  <circle cx="400" cy="200" r="140" fill="#e0f2fe" fill-opacity="0.6"/>
+  
+  <!-- Slope -->
+  <path d="M220 290L580 170" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>
+  
+  <!-- Speed lines -->
+  <path d="M200 310L240 297" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M270 320L310 307" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+  
+  <!-- Smaller snowball (start) -->
+  <circle cx="280" cy="270" r="18" fill="white" stroke="#0f172a" stroke-width="6"/>
+  
+  <!-- Medium snowball (rolling) -->
+  <circle cx="380" cy="237" r="32" fill="white" stroke="#0f172a" stroke-width="6"/>
+  <circle cx="370" cy="225" r="6" fill="#e2e8f0"/>
+  
+  <!-- Large snowball (growing) -->
+  <circle cx="500" cy="197" r="54" fill="white" stroke="#0f172a" stroke-width="8"/>
+  <circle cx="475" cy="175" r="10" fill="#e2e8f0"/>
+  <circle cx="515" cy="205" r="14" fill="#e2e8f0"/>
+  <circle cx="485" cy="215" r="8" fill="#e2e8f0"/>
+  
+  <!-- Title text -->
+  <text x="400" y="350" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="bold" text-anchor="middle" fill="#0f172a">BOLA DE NIEVE</text>
+</svg>

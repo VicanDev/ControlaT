@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>ControlaT Outro Card</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 1080px;
+      height: 1920px;
+      background-color: #080c15;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 50px;
+      position: relative;
+      overflow: hidden;
+      padding: 80px 70px;
+    }
+
+    /* Ambient background glows */
+    .glow-top {
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1000px;
+      height: 900px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.32) 0%, rgba(6, 182, 212, 0.15) 45%, rgba(8, 12, 21, 0) 70%);
+      pointer-events: none;
+    }
+
+    .glow-bottom {
+      position: absolute;
+      bottom: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1000px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.28) 0%, rgba(16, 185, 129, 0.12) 50%, rgba(8, 12, 21, 0) 70%);
+      pointer-events: none;
+    }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    /* Top badge */
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 36px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 2px solid rgba(52, 211, 153, 0.45);
+      border-radius: 9999px;
+      backdrop-filter: blur(15px);
+      font-size: 28px;
+      font-weight: 800;
+      color: #34d399;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      box-shadow: 0 0 35px rgba(16, 185, 129, 0.25);
+      z-index: 10;
+    }
+
+    .sparkle-icon {
+      font-size: 30px;
+    }
+
+    /* Main Branding Section */
+    .brand-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      z-index: 10;
+    }
+
+    .logo-container {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-glow {
+      position: absolute;
+      inset: -25px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.6) 0%, rgba(6, 182, 212, 0.35) 50%, transparent 70%);
+      filter: blur(30px);
+      border-radius: 50%;
+    }
+
+    .logo-img {
+      width: 260px;
+      height: 260px;
+      object-fit: contain;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.7));
+    }
+
+    .app-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 96px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, #ffffff 20%, #a7f3d0 65%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.05;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 6px 25px rgba(16, 185, 129, 0.35));
+    }
+
+    .app-subtitle {
+      font-size: 38px;
+      font-weight: 600;
+      color: #94a3b8;
+      max-width: 880px;
+      line-height: 1.4;
+    }
+
+    .app-subtitle span {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    /* Feature highlights card */
+    .features-card {
+      width: 100%;
+      max-width: 940px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      border-radius: 40px;
+      padding: 42px 40px;
+      backdrop-filter: blur(25px);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .feature-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .feature-icon-wrapper {
+      width: 88px;
+      height: 88px;
+      border-radius: 26px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1.5px solid rgba(52, 211, 153, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.2);
+    }
+
+    .feature-text {
+      font-size: 26px;
+      font-weight: 800;
+      color: #f1f5f9;
+      line-height: 1.25;
+    }
+
+    .feature-divider {
+      width: 2px;
+      height: 90px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Bottom CTA Section */
+    .cta-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+      z-index: 10;
+    }
+
+    .cta-heading {
+      font-size: 42px;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: -0.5px;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .buttons-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 680px;
+    }
+
+    /* Official Google Play Badge */
+    .playstore-btn {
+      width: 100%;
+      height: 124px;
+      background: #000000;
+      border: 2.5px solid #475569;
+      border-radius: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      padding: 0 45px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 35px rgba(16, 185, 129, 0.2);
+    }
+
+    .playstore-svg {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+    }
+
+    .playstore-text-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .playstore-sub {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      line-height: 1.1;
+    }
+
+    .playstore-main {
+      font-family: 'Outfit', sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+      letter-spacing: 0.5px;
+    }
+
+    /* Bottom footer tagline */
+    .footer-note {
+      font-size: 26px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-top"></div>
+  <div class="glow-bottom"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- Top Announcement Badge -->
+  <div class="top-badge">
+    <span class="sparkle-icon">✨</span>
+    <span>Finanzas Personales y en Pareja</span>
+  </div>
+
+  <!-- Brand & Logo Section -->
+  <div class="brand-section">
+    <div class="logo-container">
+      <div class="logo-glow"></div>
+      <img class="logo-img" src="../public/controlat-logo.png" alt="ControlaT Logo" onerror="this.src='../public/logo.png'">
+    </div>
+    <h1 class="app-title">ControlaT</h1>
+    <p class="app-subtitle">Tus cuentas claras, <span>en pareja o individual</span>.<br>Sin estrés a fin de mes.</p>
+  </div>
+
+  <!-- 3 Highlights Section -->
+  <div class="features-card">
+    <div class="feature-item">
+      <div class="feature-icon-wrapper">💑</div>
+      <div class="feature-text">Modo<br>Pareja</div>
+    </div>
+    <div class="feature-divider"></div>
+    <div class="feature-item">
+      <div class="feature-icon-wrapper">⚡</div>
+      <div class="feature-text">Sincronizado<br>al instante</div>
+    </div>
+    <div class="feature-divider"></div>
+    <div class="feature-item">
+      <div class="feature-icon-wrapper">📊</div>
+      <div class="feature-text">Presupuestos<br>claros</div>
+    </div>
+  </div>
+
+  <!-- Bottom CTA Section -->
+  <div class="cta-section">
+    <div class="cta-heading">¡Pruébala gratis hoy mismo!</div>
+    
+    <div class="buttons-container">
+      <!-- Google Play Official Look Button -->
+      <div class="playstore-btn">
+        <svg class="playstore-svg" viewBox="0 0 512 512">
+          <path fill="#4285F4" d="M325.3 234.3L104.6 13l280.8 161.2-60.1 59.9.2.2z"/>
+          <path fill="#34A853" d="M47 0C34 7.2 25 21.2 25 37.8v436.4c0 16.6 9 30.6 22 37.8L273.6 256 47 0z"/>
+          <path fill="#FBBC05" d="M407.5 282.8L104.6 499 325.3 277.5l82.2 5.3z"/>
+          <path fill="#EA4335" d="M485 240.2L385.4 183.1 325.3 243.2l60.1 60.1L485 271.8c18.5-10.7 18.5-20.9 0-31.6z"/>
+        </svg>
+        <div class="playstore-text-wrap">
+          <span class="playstore-sub">DISPONIBLE EN</span>
+          <span class="playstore-main">Google Play</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">Disponible para móvil y web</div>
+  </div>
+
+</body>
+</html>

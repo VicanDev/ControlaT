@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Contraseña - ControlaT</title>
+</head>
+
+<body
+    style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background-color: #02040a; color: #ffffff; margin: 0; padding: 0;">
+    <div style="padding: 20px; width: 100%; box-sizing: border-box;">
+        <div
+            style="max-width: 600px; margin: 0 auto; background-color: #0f172a; border-radius: 16px; overflow: hidden; border: 1px solid #1e293b; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+
+            <!-- Header -->
+            <div
+                style="background-color: #02040a; padding: 40px 0; text-align: center; border-bottom: 1px solid #1e293b;">
+                <span
+                    style="font-size: 24px; font-weight: bold; color: #10b981; background-color: #064e3b; padding: 12px 20px; border-radius: 12px; display: inline-block;">ControlaT</span>
+            </div>
+
+            <!-- Content -->
+            <div style="padding: 40px; text-align: center;">
+                <h1 style="color: #ffffff; font-size: 24px; margin: 0 0 16px 0;">🔑 Reinicia tu Contraseña</h1>
+                <p style="color: #94a3b8; font-size: 16px; line-height: 1.6; margin: 0 0 32px 0;">
+                    Recibimos una solicitud para cambiar tu contraseña. Si fuiste tú, haz clic en el botón de abajo para
+                    crear una nueva.
+                </p>
+
+                <a href="{{ .ConfirmationURL }}"
+                    style="background-color: #3b82f6; color: #ffffff; padding: 16px 32px; border-radius: 12px; text-decoration: none; font-weight: bold; display: inline-block; font-size: 16px; box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);">
+                    Cambiar Contraseña
+                </a>
+
+                <p style="margin-top: 32px; font-size: 14px; color: #64748b;">
+                    El enlace expira en 24 horas. Si no pediste esto, ignora este correo.
+                </p>
+            </div>
+
+            <!-- Footer -->
+            <div
+                style="padding: 30px; text-align: center; color: #475569; font-size: 12px; border-top: 1px solid #1e293b; background-color: #02040a;">
+                <p style="margin: 0;">© 2026 ControlaT Inc.</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

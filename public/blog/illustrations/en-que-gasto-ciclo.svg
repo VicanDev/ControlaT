@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-labelledby="ciclo-title">
+  <title id="ciclo-title">Ciclo de control: varias semanas y revision mensual</title>
+  <rect width="640" height="200" rx="14" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="32" y="38" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#78350f">Control de gastos mensual: el ciclo</text>
+  <text x="32" y="60" font-family="system-ui, sans-serif" font-size="12" fill="#92400e">Una semana da pistas; repetir y revisar cierra el circulo.</text>
+  <g stroke="#d97706" stroke-width="2" fill="none">
+    <path d="M 80 120 L 200 120"/>
+    <path d="M 220 120 L 340 120"/>
+    <path d="M 360 120 L 480 120"/>
+    <path d="M 500 120 L 560 120"/>
+  </g>
+  <polygon points="195,115 205,120 195,125" fill="#d97706"/>
+  <polygon points="335,115 345,120 335,125" fill="#d97706"/>
+  <polygon points="475,115 485,120 475,125" fill="#d97706"/>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#78350f" text-anchor="middle">
+    <text x="80" y="155">Semana 1</text>
+    <text x="80" y="170">Registro</text>
+    <text x="280" y="155">Semana 2-3</text>
+    <text x="280" y="170">Comparar</text>
+    <text x="420" y="155">Vista mes</text>
+    <text x="420" y="170">Totales</text>
+    <text x="580" y="155">Ajuste</text>
+    <text x="580" y="170">1 categoria</text>
+  </g>
+  <circle cx="80" cy="120" r="28" fill="#fef3c7" stroke="#f59e0b"/>
+  <circle cx="280" cy="120" r="28" fill="#fef3c7" stroke="#f59e0b"/>
+  <circle cx="420" cy="120" r="28" fill="#fef3c7" stroke="#f59e0b"/>
+  <circle cx="580" cy="120" r="28" fill="#fef3c7" stroke="#f59e0b"/>
+</svg>

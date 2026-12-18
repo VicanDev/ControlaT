@@ -1,0 +1,27 @@
+export const currencies = [
+    { code: 'PEN', label: 'Sol Peruano', flag: '🇵🇪', symbol: 'S/.' },
+    { code: 'USD', label: 'Dólar (USA/Ecuador)', flag: '🇺🇸', symbol: '$' },
+    { code: 'MXN', label: 'Peso Mexicano', flag: '🇲🇽', symbol: '$' },
+    { code: 'COP', label: 'Peso Colombiano', flag: '🇨🇴', symbol: '$' },
+    { code: 'CLP', label: 'Peso Chileno', flag: '🇨🇱', symbol: '$' },
+    { code: 'ARS', label: 'Peso Argentino', flag: '🇦🇷', symbol: '$' },
+    { code: 'EUR', label: 'Euro (España)', flag: '🇪🇺', symbol: '€' },
+    { code: 'BOB', label: 'Boliviano', flag: '🇧🇴', symbol: 'Bs.' },
+    { code: 'DOP', label: 'Peso Dominicano', flag: '🇩🇴', symbol: 'RD$' },
+    { code: 'CRC', label: 'Colón Costarricense', flag: '🇨🇷', symbol: '₡' },
+    { code: 'GTQ', label: 'Quetzal', flag: '🇬🇹', symbol: 'Q' },
+    { code: 'HNL', label: 'Lempira', flag: '🇭🇳', symbol: 'L' },
+    { code: 'NIO', label: 'Córdoba', flag: '🇳🇮', symbol: 'C$' },
+    { code: 'PYG', label: 'Guaraní', flag: '🇵🇾', symbol: '₲' },
+    { code: 'UYU', label: 'Peso Uruguayo', flag: '🇺🇾', symbol: '$' },
+    // World Pack
+    { code: 'BRL', label: 'Real Brasileño', flag: '🇧🇷', symbol: 'R$' },
+    { code: 'GBP', label: 'Libra Esterlina', flag: '🇬🇧', symbol: '£' },
+    { code: 'CAD', label: 'Dólar Canadiense', flag: '🇨🇦', symbol: 'C$' },
+    { code: 'JPY', label: 'Yen Japonés', flag: '🇯🇵', symbol: '¥' },
+    { code: 'CHF', label: 'Franco Suizo', flag: '🇨🇭', symbol: 'Fr.' },
+    { code: 'CNY', label: 'Yuan Chino', flag: '🇨🇳', symbol: '¥' },
+    { code: 'AUD', label: 'Dólar Australiano', flag: '🇦🇺', symbol: 'A$' },
+    { code: 'VES', label: 'Bolívar Venezolano', flag: '🇻🇪', symbol: 'Bs.' },
+    { code: 'PAB', label: 'Balboa Panameño', flag: '🇵🇦', symbol: 'B/.' }
+] as const

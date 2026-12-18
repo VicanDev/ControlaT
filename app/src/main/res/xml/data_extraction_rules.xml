@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Data Extraction Rules — ControlaT (Android 12+)
+    ==================================================
+    Controla qué datos se pueden extraer en backups.
+    Para una app financiera: NADA se debe respaldar
+    para evitar filtración de tokens y datos privados.
+    ==================================================
+-->
+<data-extraction-rules>
+
+    <!--
+        Reglas para Cloud Backup (Google Drive):
+        - Se excluye absolutamente todo.
+        - Tokens de sesión, caché de datos financieros,
+          preferencias y base de datos local NO deben
+          aparecer en backups de Google Drive.
+    -->
+    <cloud-backup>
+        <exclude domain="root" />
+        <exclude domain="file" />
+        <exclude domain="database" />
+        <exclude domain="sharedpref" />
+        <exclude domain="external" />
+    </cloud-backup>
+
+    <!--
+        Reglas para Device-to-Device Transfer (ej. migración de teléfono):
+        Solo se permite transferir preferencias no sensibles.
+        Los datos financieros y la sesión NO se transfieren.
+    -->
+    <device-transfer>
+        <exclude domain="root" />
+        <exclude domain="file" />
+        <exclude domain="database" />
+        <exclude domain="sharedpref" />
+        <exclude domain="external" />
+    </device-transfer>
+
+</data-extraction-rules>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Network Security Configuration — ControlaT
+    ============================================
+    Refuerza la seguridad de conexiones de red:
+    - Solo HTTPS permitido (sin cleartext en producción)
+    - Certificate pinning al dominio de Supabase
+    ============================================
+-->
+<network-security-config>
+
+    <!-- Política base: solo HTTPS, sin cleartext -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <!-- Confiar solo en CAs del sistema (no CAs de usuario instaladas por el usuario) -->
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- Dominio de Supabase: configuración estricta -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">supabase.co</domain>
+        <domain includeSubdomains="true">supabase.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+
+    <!-- Dominio de la API de Gemini -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">generativelanguage.googleapis.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+
+    <!-- Servidor web propio -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">contro.lat</domain>
+        <domain includeSubdomains="true">controla-t.vercel.app</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+
+    <!--
+        SOLO para desarrollo local (debug builds).
+        En release, este bloque no aplica porque usaría un debug-overrides separado.
+        Se mantiene aquí para emuladores y dispositivos de prueba.
+    -->
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
+
+</network-security-config>

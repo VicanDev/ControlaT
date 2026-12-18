@@ -1,0 +1,11 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "lat.contro.app",
+    "sha256_cert_fingerprints": [
+      "EA:0F:3F:64:CE:56:E0:8F:0B:8D:F6:19:4B:EC:2C:80:7C:92:A3:54:A3:05:0F:9D:5A:6B:A2:83:CC:66:43:93",
+      "61:26:03:E9:7D:6D:4E:A0:0A:5E:96:A9:21:F1:79:C9:1F:A5:80:9C:8D:F6:F7:45:68:7B:9E:75:DE:D8:54:A1"
+    ]
+  }
+}]

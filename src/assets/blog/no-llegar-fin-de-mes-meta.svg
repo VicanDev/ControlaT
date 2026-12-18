@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220" role="img" aria-labelledby="finmes-title">
+  <title id="finmes-title">Ingreso del mes frente a gastos esenciales y margen restante</title>
+  <defs>
+    <linearGradient id="bg-fin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ecfdf5"/>
+      <stop offset="100%" style="stop-color:#d1fae5"/>
+    </linearGradient>
+    <linearGradient id="bar-esencial" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#059669"/>
+      <stop offset="100%" style="stop-color:#10b981"/>
+    </linearGradient>
+    <linearGradient id="bar-resto" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#fbbf24"/>
+      <stop offset="100%" style="stop-color:#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="220" rx="12" fill="url(#bg-fin)" stroke="#a7f3d0" stroke-width="1"/>
+  <text x="24" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#065f46">Este mes</text>
+  <text x="24" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#047857">Ingreso estimado</text>
+  <text x="376" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#047857" text-anchor="end">S/ 3 000</text>
+  <text x="24" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#065f46" opacity="0.85">Gastos esenciales (fijo)</text>
+  <rect x="24" y="104" width="280" height="20" rx="10" fill="#d1fae5"/>
+  <rect x="24" y="104" width="224" height="20" rx="10" fill="url(#bar-esencial)"/>
+  <text x="164" y="118" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="white" text-anchor="middle">~75%</text>
+  <text x="24" y="152" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#065f46" opacity="0.85">Margen restante</text>
+  <rect x="24" y="160" width="352" height="20" rx="10" fill="#fef3c7"/>
+  <rect x="24" y="160" width="88" height="20" rx="10" fill="url(#bar-resto)"/>
+  <text x="68" y="174" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#78350f" text-anchor="middle">25%</text>
+  <text x="24" y="204" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#065f46" opacity="0.75">Prioriza lo urgente · Registra para ver la realidad</text>
+</svg>

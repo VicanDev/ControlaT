@@ -1,0 +1,161 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
+    id 'org.jetbrains.kotlin.plugin.serialization'
+    id 'com.google.devtools.ksp'
+    id 'com.google.dagger.hilt.android'
+    id 'com.google.gms.google-services'
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localProperties.load(new FileInputStream(localPropertiesFile))
+}
+
+android {
+    namespace 'lat.contro.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "lat.contro.app"
+        minSdk 26
+        targetSdk 36
+        versionCode 23
+        versionName "2.3.3"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        vectorDrawables {
+            useSupportLibrary true
+        }
+
+        def supabaseUrl = localProperties.getProperty('SUPABASE_URL') ?: localProperties.getProperty('VITE_SUPABASE_URL', '')
+        def supabaseAnonKey = localProperties.getProperty('SUPABASE_ANON_KEY') ?: localProperties.getProperty('VITE_SUPABASE_ANON_KEY', '')
+        def googleWebClientId = localProperties.getProperty('GOOGLE_WEB_CLIENT_ID', '')
+        def posthogApiKey = localProperties.getProperty('POSTHOG_PROJECT_TOKEN') ?: localProperties.getProperty('VITE_POSTHOG_PROJECT_TOKEN', '')
+        def posthogHost = localProperties.getProperty('POSTHOG_HOST') ?: localProperties.getProperty('VITE_POSTHOG_HOST', 'https://eu.i.posthog.com')
+
+        buildConfigField("String", "SUPABASE_URL", "\"${supabaseUrl}\"")
+        buildConfigField("String", "SUPABASE_ANON_KEY", "\"${supabaseAnonKey}\"")
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${googleWebClientId}\"")
+        buildConfigField("String", "POSTHOG_API_KEY", "\"${posthogApiKey}\"")
+        buildConfigField("String", "POSTHOG_HOST", "\"${posthogHost}\"")
+    }
+
+    signingConfigs {
+        release {
+            // Las credenciales del keystore se leen de local.properties (en .gitignore)
+            // o de variables de entorno en el pipeline de CI/CD.
+            // NUNCA hardcodear contraseñas en el código fuente.
+            storeFile file(localProperties.getProperty('KEYSTORE_PATH', '../upload-keystore.jks'))
+            storePassword localProperties.getProperty('KEYSTORE_PASSWORD', '')
+            keyAlias localProperties.getProperty('KEY_ALIAS', 'upload')
+            keyPassword localProperties.getProperty('KEY_PASSWORD', '')
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+    buildFeatures {
+        compose true
+        buildConfig true
+    }
+    packaging {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.7.0'
+    implementation 'androidx.activity:activity-compose:1.8.2'
+    implementation platform('androidx.compose:compose-bom:2024.06.00')
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-graphics'
+    implementation 'androidx.compose.ui:ui-text-google-fonts'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-extended'
+    implementation 'androidx.navigation:navigation-compose:2.7.7'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0'
+    implementation 'androidx.biometric:biometric:1.1.0'
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+
+    // Supabase
+    implementation platform('io.github.jan-tennert.supabase:bom:3.0.2')
+    implementation 'io.github.jan-tennert.supabase:postgrest-kt'
+    implementation 'io.github.jan-tennert.supabase:auth-kt'
+    implementation 'io.github.jan-tennert.supabase:realtime-kt'
+    implementation 'io.github.jan-tennert.supabase:compose-auth'
+
+    // Google Sign-In (Credential Manager)
+    implementation 'androidx.credentials:credentials:1.3.0-alpha01'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.3.0-alpha01'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+
+    // Ktor (Required for Supabase 3.x, compatible with Kotlin 2.0)
+    implementation 'io.ktor:ktor-client-android:3.1.0'
+    implementation 'io.ktor:ktor-client-core:3.1.0'
+
+    // Serialization
+    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3'
+
+    // Room
+    def room_version = "2.6.1"
+    implementation "androidx.room:room-runtime:$room_version"
+    implementation "androidx.room:room-ktx:$room_version"
+    ksp "androidx.room:room-compiler:$room_version"
+
+    // Hilt
+    implementation "com.google.dagger:hilt-android:2.55"
+    ksp "com.google.dagger:hilt-android-compiler:2.55"
+    implementation 'androidx.hilt:hilt-navigation-compose:1.2.0'
+
+    // WorkManager + Hilt-Work (Agentes en segundo plano)
+    implementation 'androidx.work:work-runtime-ktx:2.9.0'
+    implementation 'androidx.hilt:hilt-work:1.2.0'
+    ksp 'androidx.hilt:hilt-compiler:1.2.0'
+
+    // Jetpack Glance (Widgets)
+    implementation "androidx.glance:glance-appwidget:1.1.1"
+    implementation "androidx.glance:glance-material3:1.1.1"
+
+    // Firebase (FCM + Remote Config)
+    implementation platform('com.google.firebase:firebase-bom:33.7.0')
+    implementation 'com.google.firebase:firebase-messaging'
+    implementation 'com.google.firebase:firebase-config-ktx'
+    implementation 'com.google.firebase:firebase-analytics-ktx'
+
+    // PostHog Analytics
+    implementation 'com.posthog:posthog-android:3.9.0'
+
+    // Lottie Animations
+    implementation 'com.airbnb.android:lottie-compose:6.4.0'
+
+    // Capturable (for sharing images)
+    implementation 'dev.shreyaspatil:capturable:2.1.0'
+
+    // Google Play In-App Review
+    implementation 'com.google.android.play:review-ktx:2.0.2'
+
+    // Coil (Image loading for Profile Avatars)
+    implementation 'io.coil-kt:coil-compose:2.6.0'
+
+    // Testing
+    testImplementation 'junit:junit:4.13.2'
+}

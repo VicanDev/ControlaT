@@ -1,0 +1,110 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Lockfiles de otros gestores de paquetes (usamos pnpm-lock.yaml)
+package-lock.json
+yarn.lock
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Android / TWA build outputs (no subir al repo)
+app/build
+android/build
+android/app/build
+build
+build/reports
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+.gradle/
+.kotlin/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+.gemini/
+supabase/.temp/
+.vercel/
+/app/google-services.json
+
+# Archivos locales de diseño y material promocional; se conservan en el proyecto privado.
+/.cursorroles
+/constraints.txt
+/design_inventory.md
+/generate_playstore_graphic.cjs
+/generate_playstore_icon.cjs
+/generate_whatsapp_promo.cjs
+/resize_image.ps1
+/perfil_github.jpg
+/playstore_feature_graphic_1024x500.png
+/playstore_icon_512x512.png
+/playstore_icon_fullbleed.html
+/playstore_icon_squircle.html
+/playstore_icon_squircle_512x512.png
+/playstore_screenshot_1_1080x1920.png
+/playstore_screenshot_1_1080x2400.png
+/promo_controlat_whatsapp_clean.png
+/promo_controlat_whatsapp_status.png
+
+# Proyecto móvil antiguo: la aplicación actual está en app/.
+/android/
+/capacitor.config.ts
+/twa-manifest.json
+
+# Scripts SQL históricos de mantenimiento; las migraciones activas están en supabase/migrations/.
+/database/
+/migrations/
+/sql_scripts/
+/supabase_migrations/
+/supabase/*.sql
+!/supabase/schema.sql
+/supabase/scripts/
+
+# TypeScript Build Info
+.tmp/
+
+# Temp logs & txt files in root
+*.txt
+hs_err_pid*
+*.zip
+
+# Keystore & build secrets (highly critical)
+*.jks
+*.keystore
+*.aab
+*.apk
+*.idsig
+local.properties
+
+# Temp test & debug scripts in root
+test_*.js
+debug_*.js
+check_*.js
+debug_*.sql
+
+# Backup/Temp UI files in root
+landing_*.tsx
+restored_*.tsx
+
+
+.vercel
+.env*.local

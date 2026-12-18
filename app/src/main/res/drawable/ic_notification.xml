@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+
+    <!-- Moneda superior derecha con sonrisa calada -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M 384,64 A 74,74 0 1,1 383.9,64 Z M 352,142 C 352,164 366,178 384,178 C 402,178 416,164 416,142 C 416,154 402,166 384,166 C 366,166 352,154 352,142 Z" />
+
+    <!-- Anillo circular / Espiral ControlaT -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M 315,92 C 290,78 262,70 232,70 C 119,70 28,161 28,274 C 28,387 119,478 232,478 C 338,478 426,398 435,292 C 438,260 422,230 405,215 C 390,202 375,215 378,235 C 382,260 376,288 358,318 C 332,360 286,388 232,388 C 169,388 118,337 118,274 C 118,211 169,160 232,160 C 255,160 276,167 294,179 C 310,190 326,176 322,158 C 318,138 316,115 315,92 Z" />
+</vector>

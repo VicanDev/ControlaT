@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-labelledby="barras-title">
+  <title id="barras-title">Ejemplo visual de gasto por categoria en un mes</title>
+  <rect width="640" height="260" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="32" y="40" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#0f172a">Ejemplo: tu mes agrupado (valores ilustrativos)</text>
+  <text x="32" y="62" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">Asi ves en que pesa cada bloque, no solo el total.</text>
+  <g font-family="system-ui, sans-serif" font-size="13" fill="#334155">
+    <text x="32" y="100">Comida y super</text>
+    <rect x="200" y="86" width="360" height="22" rx="6" fill="#e2e8f0"/>
+    <rect x="200" y="86" width="252" height="22" rx="6" fill="#10b981"/>
+    <text x="580" y="102" font-size="12" fill="#047857" text-anchor="end">42%</text>
+    <text x="32" y="140">Transporte</text>
+    <rect x="200" y="126" width="360" height="22" rx="6" fill="#e2e8f0"/>
+    <rect x="200" y="126" width="108" height="22" rx="6" fill="#059669"/>
+    <text x="580" y="142" font-size="12" fill="#047857" text-anchor="end">18%</text>
+    <text x="32" y="180">Ocio y salidas</text>
+    <rect x="200" y="166" width="360" height="22" rx="6" fill="#e2e8f0"/>
+    <rect x="200" y="166" width="90" height="22" rx="6" fill="#34d399"/>
+    <text x="580" y="182" font-size="12" fill="#047857" text-anchor="end">15%</text>
+    <text x="32" y="220">Resto (servicios, salud, otros)</text>
+    <rect x="200" y="206" width="360" height="22" rx="6" fill="#e2e8f0"/>
+    <rect x="200" y="206" width="135" height="22" rx="6" fill="#6ee7b7"/>
+    <text x="580" y="222" font-size="12" fill="#047857" text-anchor="end">25%</text>
+  </g>
+</svg>

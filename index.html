@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/svg+xml" href="/controlat-logo.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ControlaT - Finanzas Personales con IA</title>
+  <meta name="description"
+    content="Toma el control de tu dinero con Inteligencia Artificial. Registro de voz, análisis de gastos y proyecciones financieras." />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://controla-t.vercel.app/" />
+  <meta property="og:title" content="ControlaT - Finanzas Personales con IA" />
+  <meta property="og:description" content="Toma el control de tu dinero con Inteligencia Artificial. Registro de voz, análisis de gastos y proyecciones financieras." />
+  <meta property="og:image" content="https://controla-t.vercel.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://controla-t.vercel.app/" />
+  <meta name="twitter:title" content="ControlaT - Finanzas Personales con IA" />
+  <meta name="twitter:description" content="Toma el control de tu dinero con Inteligencia Artificial. Registro de voz, análisis de gastos y proyecciones financieras." />
+  <meta name="twitter:image" content="https://controla-t.vercel.app/og-image.png" />
+
+  <!-- Security Headers: Content Security Policy (meta = dev fallback; HTTP header from vercel.json takes precedence in production) -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline' https://cdn.onesignal.com https://*.onesignal.com;
+    connect-src 'self'
+      https://*.supabase.co
+      wss://*.supabase.co
+      https://*.onesignal.com
+      https://onesignal.com
+      https://cdn.onesignal.com
+      https://generativelanguage.googleapis.com
+      https://api.openai.com
+      https://fonts.googleapis.com
+      https://fonts.gstatic.com
+      https://*.ingest.sentry.io
+      https://*.ingest.us.sentry.io
+      https://api.ipify.org
+      https://eu.i.posthog.com
+      https://eu-assets.i.posthog.com;
+    img-src 'self' data: blob: https://*.supabase.co https://lh3.googleusercontent.com https://images.unsplash.com https://www.transparenttextures.com;
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://onesignal.com https://*.onesignal.com https://cdn.onesignal.com;
+    font-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com data:;
+    media-src 'self' blob:;
+    worker-src 'self' blob: https://cdn.onesignal.com https://*.onesignal.com;
+    frame-src 'none';
+    object-src 'none';
+    base-uri 'self';
+  ">
+
+  <!-- Additional Security Headers -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(self), camera=()">
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>

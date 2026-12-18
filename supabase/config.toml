@@ -1,0 +1,21 @@
+# ControlaT — Supabase Edge Functions config
+# https://supabase.com/docs/guides/functions/function-configuration
+
+# send-notifications: invocado por cron-job.org con Authorization: Bearer <CRON_SECRET>
+# Desactivar verify_jwt para que la petición llegue a nuestro código y validemos el CRON_SECRET manualmente.
+[functions.send-notifications]
+verify_jwt = false
+
+# Webhooks de pasarelas de pago externas (Lemon Squeezy y Mercado Pago)
+# No envían token JWT de Supabase en el header, sino sus propias firmas criptográficas.
+[functions.lemon-webhook]
+verify_jwt = false
+
+[functions.mercadopago-webhook]
+verify_jwt = false
+
+# Webhook de Meta / WhatsApp Cloud API
+# Meta no envía token JWT de Supabase, envía su propia verificación y payloads de eventos.
+[functions.whatsapp-webhook]
+verify_jwt = false
+
